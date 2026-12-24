@@ -18,3 +18,5 @@ A shared tasting journal and cheese atlas. Each chapter is a separate page:
 Location markers distinguish sourced site coordinates, sourced or recorded approximate localities, and recorded business locations. Producer identification is not always proof of the exact manufacturing site. The original workbook is not committed. The public tasting dataset omits participant identifiers and private upload/address fields.
 
 Plotly is loaded from its CDN. Serve the repository root locally with `python -m http.server 8000`. GitHub Pages deploys from the main branch root.
+
+Card origin labels include full US state names when known. Creamery names link to a producer/organization site, recorded cheese reference, or sourced producer location; unrecorded or ambiguous makers are not linked. The card color labels use the recorded hex values, with high-contrast outlines on light colors.
