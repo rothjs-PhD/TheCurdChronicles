@@ -1,0 +1,1 @@
+$('total').textContent=data.length;$('distinct').textContent=unique(data.map(r=>r.name.toLowerCase())).length;$('nations').textContent=countries.filter(c=>c!=='Unknown').length;$('avg').textContent=mean(data.filter(r=>r.rating!==null).map(r=>r.rating))?.toFixed(1)??'—';

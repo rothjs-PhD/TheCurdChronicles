@@ -1,0 +1,10 @@
+'use strict';
+selectOptions($('country'),countries,'All countries');
+function violin(rows,key,id){let grouped=unique(rows.map(r=>r[key])).map(k=>({k,r:rows.filter(r=>r[key]===k&&r.rating!=null)})).filter(g=>g.r.length).sort((a,b)=>b.r.length-a.r.length);
+let traces=[];grouped.forEach((g,i)=>{const color=colors[i%colors.length],label=g.k+' (n='+g.r.length+')';if(g.r.length>=3&&unique(g.r.map(r=>r.rating)).length>1)traces.push({type:'violin',name:label,x:g.r.map(()=>label),y:g.r.map(r=>r.rating),spanmode:'hard',scalemode:'width',width:.84,points:false,box:{visible:false},meanline:{visible:false},fillcolor:color,line:{color:'#997044',width:1.1},opacity:.92,hoveron:'violins',hoverinfo:'name+y'});
+// Deterministic jitter so points look like holes in the cheese; sparse groups show observations without density.
+traces.push({type:'scatter',mode:'markers',name:label,x:g.r.map((r,j)=>i+(((r.id*37)%101)/100-.5)*.39),y:g.r.map(r=>r.rating),text:g.r.map(r=>esc(r.name)),marker:{size:8,color:'#fff7da',line:{color:'#9b6b35',width:1.2},opacity:.96},hovertemplate:'%{text}<br>Rating %{y}<extra></extra>'});
+if(traces[traces.length-2]?.type==='violin'&&traces[traces.length-2].name===label)traces[traces.length-2].x=g.r.map(()=>i);
+});plot(id,traces,{showlegend:false,violinmode:'overlay',xaxis:{tickmode:'array',tickvals:grouped.map((_,i)=>i),ticktext:grouped.map(g=>g.k+'<br>n='+g.r.length),range:[-.6,Math.max(.6,grouped.length-.4)],tickangle:0,automargin:true,zeroline:false},yaxis:{title:'Rating',range:[.5,9.5],dtick:1,gridcolor:'#eee7d5',zeroline:false},margin:{l:46,r:12,t:20,b:100},annotations:grouped.length?[]:[{text:'No rated tastings',showarrow:false,x:.5,y:.5,xref:'paper',yref:'paper'}]})}
+function renderTasting(){let rows=data.filter(r=>!$('country').value||r.country===$('country').value),rated=rows.filter(r=>r.rating!=null);$('ratingSummary').textContent=rated.length+' rated tastings · mean '+(mean(rated.map(r=>r.rating))?.toFixed(1)??'—');violin(rows,'style','stylePlot');violin(rows,'milk','milkPlot')}
+$('country').addEventListener('change',renderTasting);renderTasting();

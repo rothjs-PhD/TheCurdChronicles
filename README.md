@@ -2,21 +2,19 @@
 
 *A tale of two cheese enthusiasts.*
 
-An interactive tasting journal and cheese travel atlas, with maps of origin, sensory data, tasting notes, PCA, Jaccard-distance hierarchical clustering, flavor co-occurrence networks, recommendation candidates and pairing exploration.
+**[Homepage](https://rothjs-phd.github.io/TheCurdChronicles/)** · **[Cheese cabinet](https://rothjs-phd.github.io/TheCurdChronicles/cabinet.html)** · **[World of cheese](https://rothjs-phd.github.io/TheCurdChronicles/world.html)**
 
-**[Open The Curd Chronicles](https://rothjs-phd.github.io/TheCurdChronicles/)** · **[Interactive cheese atlas](https://rothjs-phd.github.io/TheCurdChronicles/atlas.html)**
+A shared tasting journal and cheese atlas. Each chapter is a separate page:
 
-## Project layout
+- `cabinet.html` — searchable tasting cards and CSV export
+- `world.html` — origin countries, source-qualified producer pins, and matching cheese cards immediately below the map
+- `tasting.html` — rating violins by cheese style and milk; individual tastings appear as small cheese-like holes
+- `sensory.html` — PCA, Jaccard-distance average-linkage clustering summary, and flavor pair lift table
+- `discovery.html` — prospective cheeses
+- `pairings.html` — searchable original pairing notes
 
-- `index.html` — illustrated landing page
-- `atlas.html` — interactive version of the V3 cheese atlas
-- `data/tastings.js` — public tasting data as JavaScript
-- `assets/` — original atlas artwork
+`data/tastings.js` contains the public tasting dataset, `data/producers.js` contains the producer geography including source and precision notes, and `data/candidates.js` contains prospective cheeses. Shared styling and client-side behavior are in `assets/`. The prior `atlas.html` URL redirects to the corresponding chapter (default: cabinet).
 
-The public dataset retains tasting observations but omits participant identifiers, uploaded-image fields, exact submission times and street-address fields. Producer location pins are approximate recorded localities, not verified facility coordinates. PCA and clustering derive from binary sensory tags; ratings are overlays. Recommendations and flavor associations are exploratory.
+Location markers distinguish sourced site coordinates, sourced or recorded approximate localities, and recorded business locations. Producer identification is not always proof of the exact manufacturing site. The original workbook is not committed. The public tasting dataset omits participant identifiers and private upload/address fields.
 
-Plotly 3.3.1 is loaded from its CDN; geographic boundary data may also require internet access. To run locally, serve the repository root with `python -m http.server 8000` and open `http://localhost:8000`.
-
-## GitHub Pages
-
-Deploy from the `main` branch, root directory, in **Settings → Pages**. The homepage links directly to the full atlas. The local workbook is not committed.
+Plotly is loaded from its CDN. Serve the repository root locally with `python -m http.server 8000`. GitHub Pages deploys from the main branch root.
