@@ -47,7 +47,7 @@ const partySelections=[
   }
 ];
 const partyItems=partySelections.map(p=>({...p,record:data.find(r=>r.name===p.name&&r.maker===p.maker)}));
-function partyIcon(r){return cheeseWedge(r)||'<div class="cheese-color"><svg class="cheese-wedge" viewBox="0 0 100 50" role="img" aria-label="Cheese silhouette; colors not recorded"><title>Colors not recorded</title><path d="M5 27 L91 24 L91 40 Q50 45 5 43 Z M5 27 L67 5 Q83 9 91 24 Z" fill="#f5f0e6" stroke="#77684f" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 2"/></svg></div>'}
+function partyIcon(r){return cheeseWedge(r).replaceAll('unknown-color-'+r.id,'board-unknown-color-'+r.id)||'<div class="cheese-color"><svg class="cheese-wedge" viewBox="0 0 100 50" role="img" aria-label="Cheese silhouette; colors not recorded"><title>Colors not recorded</title><path d="M5 27 L91 24 L91 40 Q50 45 5 43 Z M5 27 L67 5 Q83 9 91 24 Z" fill="#f5f0e6" stroke="#77684f" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="3 2"/></svg></div>'}
 $('partyBoard').innerHTML=partyItems.map((p,i)=>p.record?'<a class="party-tile" href="#party-cheese-'+i+'">'+partyIcon(p.record)+'<strong>'+esc(p.record.name)+'</strong><span>'+esc(p.record.style)+'</span></a>':'<div class="party-tile"><strong>'+esc(p.name)+'</strong><span>Record unavailable</span></div>').join('');
 $('partyCards').innerHTML=partyItems.map((p,i)=>{
 if(!p.record)return '<article class="cheese" id="party-cheese-'+i+'"><h3>'+esc(p.name)+'</h3><p>Tasting record unavailable.</p></article>';

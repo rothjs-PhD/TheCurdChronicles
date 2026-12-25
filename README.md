@@ -2,7 +2,7 @@
 
 *A tale of two cheese enthusiasts.*
 
-**[Homepage](https://rothjs-phd.github.io/TheCurdChronicles/)** · **[Cheese cabinet](https://rothjs-phd.github.io/TheCurdChronicles/cabinet.html)** · **[World of cheese](https://rothjs-phd.github.io/TheCurdChronicles/world.html)**
+**[Homepage](https://rothjs-phd.github.io/TheCurdChronicles/)** · **[Cheese cabinet](https://rothjs-phd.github.io/TheCurdChronicles/cabinet.html)** · **[World of cheese](https://rothjs-phd.github.io/TheCurdChronicles/world.html)** · **[Our Party Spread](https://rothjs-phd.github.io/TheCurdChronicles/party.html)**
 
 A shared tasting journal and cheese atlas. Each chapter is a separate page:
 
