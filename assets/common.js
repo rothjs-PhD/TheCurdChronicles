@@ -14,33 +14,7 @@ function summaryNote(v){let s=displayNote(v);if(!s)return '';return s.charAt(0).
 const flags={'Australia':'🇦🇺','Austria':'🇦🇹','Canada':'🇨🇦','France':'🇫🇷','Ireland':'🇮🇪','Italy':'🇮🇹','Japan':'🇯🇵','Netherlands':'🇳🇱','Spain':'🇪🇸','Sweden':'🇸🇪','Switzerland':'🇨🇭','United Kingdom':'🇬🇧','United States':'🇺🇸'};
 function countryFlag(country){return flags[country]?'<span class="country-flag" aria-hidden="true">'+flags[country]+'</span>':''}
 function cheeseHex(v){let s=clean(v).replace(/^#/,'');return /^[a-f0-9]{6}$/i.test(s)?'#'+s:''}
-function cheeseWedge(r){
-  const rind=cheeseHex(r['Color-Rind']),center=cheeseHex(r['Color-Center']);if(!rind&&!center)return '';
-  const id='unknown-color-'+r.id,unknown='url(#'+id+')',rf=rind||unknown,cf=center||unknown;
-  const desc=r.style+' illustration · Rind: '+(rind||'not recorded')+' · Center: '+(center||'not recorded');
-  const path=(d,f,width=1.15)=>'<path d="'+d+'" fill="'+f+'" stroke="#77684f" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>';
-  const ellipse=(cx,cy,rx,ry,f,width=1.15)=>'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="#77684f" stroke-width="'+width+'"/>';
-  let shape,key;
-  switch(r.style){
-    case 'Hard': // Tall, firm, angular wheel wedge.
-      key='hard';shape=path('M8 24 L84 13 L84 40 L8 45 Z',cf)+path('M84 13 L93 17 L93 39 L84 40 Z',rf)+path('M8 24 L66 4 L93 17 L84 18 Z',rf)+path('M8 24 L63 7 L84 16 Z',cf,.65);break;
-    case 'Semi-Soft': // Low, rounded wheel wedge.
-      key='semi-soft';shape=path('M5 28 L91 25 L91 39 Q51 44 5 43 Z',cf)+path('M84 25 L91 25 L91 39 Q88 40 84 41 Z',rf,.8)+path('M5 28 L67 8 Q83 11 91 25 Z',rf)+path('M5 28 L63 11 Q77 14 84 25 Z',cf,.65);break;
-    case 'Soft White Rind': // Low, bloomy-rind half wheel with an exposed cut face.
-      key='soft-white-rind';shape=path('M9 23 Q12 40 47 45 L86 30 L86 39 L47 48 Q12 46 9 32 Z',rf)+path('M9 23 Q10 7 48 5 Q80 5 86 22 L47 33 Z',rf)+path('M47 33 L86 22 L86 38 L47 46 Z',rf)+path('M50 34 L83 25 L83 36 L50 43 Z',cf,.65);break;
-    case 'Aged Fresh Cheese': // Small cylindrical chèvre-style log; the cut end reveals the paste.
-      key='aged-fresh';shape=path('M19 13 Q6 17 6 28 Q6 39 19 43 L72 43 Q84 42 87 29 Q84 16 73 11 Z',rf)+ellipse(73,27,18,16,rf)+ellipse(73,27,14,12,cf,.7);break;
-    case 'Fresh and whey': // A round, gently irregular fresh curd mound.
-      key='fresh-whey';shape=path('M13 35 Q10 29 17 23 Q17 17 26 15 Q32 7 42 11 Q51 5 61 11 Q73 10 78 18 Q88 20 87 29 Q95 36 83 42 Q54 48 22 43 Q14 41 13 35 Z',rf)+path('M20 34 Q17 28 24 24 Q26 18 34 18 Q41 12 49 15 Q57 11 65 16 Q76 16 79 23 Q85 25 82 31 Q88 36 77 40 Q53 44 27 40 Q21 38 20 34 Z',cf,.65);break;
-    case 'Blue': // Crumbly, irregular cut chunk.
-      key='blue';shape=path('M11 20 L60 6 L82 11 L93 24 L86 43 L43 46 L9 41 L12 32 L7 27 Z',rf)+path('M11 20 L61 9 L80 14 L88 24 L42 31 L10 27 Z',cf)+path('M10 27 L42 31 L88 24 L81 40 L42 43 L13 39 L15 32 Z',cf,.8);break;
-    case 'Flavour Added': // A neat rectangular flavored cheese block, with the cut paste visible.
-      key='flavour-added';shape=path('M9 19 L65 8 L90 18 L90 37 L66 45 L9 35 Z',rf)+path('M9 19 L65 8 L90 18 L66 27 Z',rf)+path('M13 20 L65 11 L85 18 L66 24 Z',cf,.7)+path('M12 23 L65 30 L65 42 L12 33 Z',cf,.7)+path('M69 29 L87 21 L87 35 L69 40 Z',cf,.7);break;
-    default: // Generic wedge for unrecorded styles.
-      key='unrecorded';shape=path('M5 27 L91 24 L91 40 Q50 45 5 43 Z',cf)+path('M84 24 L91 24 L91 40 L84 41 Z',rf,.8)+path('M5 27 L67 5 Q83 9 91 24 Z',rf)+path('M5 27 L63 8 Q77 12 84 24 Z',cf,.65);
-  }
-  return '<div class="cheese-color"><svg class="cheese-wedge cheese-shape-'+key+'" viewBox="0 0 100 50" width="94" height="47" role="img" aria-label="'+esc(desc)+'"><title>'+esc(desc)+'</title><defs><pattern id="'+id+'" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#ece8dd"/><path d="M0 0 V5" stroke="#bcb5a5" stroke-width="1"/></pattern></defs>'+shape+'</svg></div>'
-}
+function cheeseWedge(r){const rind=cheeseHex(r['Color-Rind']),center=cheeseHex(r['Color-Center']);if(!rind&&!center)return '';const id='unknown-color-'+r.id,unknown='url(#'+id+')',rf=rind||unknown,cf=center||unknown,desc='Rind: '+(rind||'not recorded')+' · Center: '+(center||'not recorded');return '<div class="cheese-color"><svg class="cheese-wedge" viewBox="0 0 100 50" width="94" height="47" role="img" aria-label="'+esc(desc)+'"><title>'+esc(desc)+'</title><defs><pattern id="'+id+'" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#ece8dd"/><path d="M0 0 V5" stroke="#bcb5a5" stroke-width="1"/></pattern></defs><path d="M5 27 L91 24 L91 40 Q50 45 5 43 Z" fill="'+cf+'" stroke="#77684f" stroke-width="1.2" stroke-linejoin="round"/><path d="M84 24 L91 24 L91 40 Q88 41 84 41 Z" fill="'+rf+'" stroke="#77684f" stroke-width=".8"/><path d="M5 27 L67 5 Q83 9 91 24 Z" fill="'+rf+'" stroke="#77684f" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 27 L63 8 Q77 12 84 24 Z" fill="'+cf+'" stroke="#77684f" stroke-width=".65" stroke-linejoin="round"/></svg></div>'}
 
 
 // Producer links from curated producer/organization websites, recorded references, or sourced producer locations.
