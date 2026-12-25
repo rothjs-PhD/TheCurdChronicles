@@ -12,6 +12,7 @@ A shared tasting journal and cheese atlas. Each chapter is a separate page:
 - `sensory.html` — PCA, Jaccard-distance average-linkage clustering summary, and flavor pair lift table
 - `discovery.html` — prospective cheeses
 - `pairings.html` — searchable original pairing notes
+- `party.html` — Our Party Spread, a seven-cheese virtual board with purchase links
 
 `data/tastings.js` contains the public tasting dataset, `data/producers.js` contains the producer geography including source and precision notes, and `data/candidates.js` contains prospective cheeses. Shared styling and client-side behavior are in `assets/`. The prior `atlas.html` URL redirects to the corresponding chapter (default: cabinet).
 
