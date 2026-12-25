@@ -20,3 +20,5 @@ Location markers distinguish sourced site coordinates, sourced or recorded appro
 Plotly is loaded from its CDN. Serve the repository root locally with `python -m http.server 8000`. GitHub Pages deploys from the main branch root.
 
 Card origin labels include full US state names when known. Creamery names link to a producer/organization site, recorded cheese reference, or sourced producer location; unrecorded or ambiguous makers are not linked. The card color labels use the recorded hex values, with high-contrast outlines on light colors.
+
+Cheese cards show flags for recorded countries and a schematic cheese wedge colored from the original recorded rind/paste hex values. Hatched faces represent missing colors. Display-only note edits remove anonymous attribution placeholders and improve readability while preserving the source tasting dataset and CSV exports.
